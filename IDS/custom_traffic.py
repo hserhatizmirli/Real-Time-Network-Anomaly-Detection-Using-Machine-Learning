@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# custom_traffic.py - AZ AMA ÖZ, RASTGELE (DİNAMİK) VE EŞZAMANLI TRAFİK ÜRETİCİ
+# custom_traffic.py - RASTGELE (DİNAMİK) VE EŞZAMANLI TRAFİK ÜRETİCİ
 
 import time
 import os
@@ -51,7 +51,6 @@ class LabeledTrafficGenerator:
         h4.cmd('iperf3 -s -D ')
         h3.cmd('iperf3 -s -D ')
         # --- ARKA PLAN SÜREKLİ NORMAL TRAFİĞİ (GÜRÜLTÜ) ---
-        # Hedefte bir sunucu açalım ve diğerleri sürekli ufak ufak veri çeksin
         
         h1.cmd('while true; do curl -s http://10.0.0.1 > /dev/null; sleep 0.5; done &') 
         h1.cmd('ping -i 0.4 10.0.0.5 > /dev/null 2>&1 &')                  
@@ -60,7 +59,6 @@ class LabeledTrafficGenerator:
         self.log_scenario('normal', 40, 'Sadece Normal Arka Plan Trafiği')
         
         # --- 1. DİNAMİK PORT TARAMASI (Arka plan trafiği ile karışık) ---
-        # Tek tip tarama yerine 3 farklı hızda NMAP taraması
         h2.cmd('nmap -sS -T5 -p800-1000 10.0.0.1 > /dev/null 2>&1 &')
         h3.cmd('nmap -sS -T5 -p800-1000 10.0.0.4 > /dev/null 2>&1 &')
         h1.cmd('nmap -sS -T5 -p800-1000 10.0.0.6 > /dev/null 2>&1 &')

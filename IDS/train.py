@@ -47,7 +47,7 @@ def train_and_visualize():
 
     # 6. SONUÇ
     y_pred = rf.predict(X_test)
-    print("\n📊 EĞİTİM RAPORU")
+    print("\n EĞİTİM RAPORU")
     print(classification_report(y_test, y_pred))
     
     joblib.dump({'model': rf, 'feature_names': feature_cols}, "ids_model.pkl")

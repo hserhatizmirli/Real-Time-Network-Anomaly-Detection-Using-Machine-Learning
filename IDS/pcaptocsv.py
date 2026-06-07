@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# pcaptocsv.py - ZAMAN PENCERESİ VE PORT ÇEŞİTLİLİĞİ EKLENMİŞ SÜRÜM
-
+# pcaptocsv.py - PCAP dosyasını temizlenmiş bir CSV veri setine dönüştürür
 import os
 import collections
 import pandas as pd
@@ -36,7 +35,7 @@ def get_label_at_time(t, labels, base_time):
             return lbl['label']
     return 'normal'
 
-# Sadece paketler ve protokol parametre olarak kaldi
+# Sadece paketler ve protokol bilgisi ile özellik çıkaran fonksiyon
 def extract_flow_features(packets, protocol):
     n = len(packets)
     if n == 0: return None
@@ -111,11 +110,11 @@ def pcap_to_csv():
 
             pkt_info['dst_port'] = dst_port
             
-            # --- ZAMAN PENCERESİ MANTIĞI (En kritik yenilik) ---
-            # Zamanı 2 saniyelik bloklara böleriz. Böylece etiketler şaşmaz.
+           
+            # Zamanı 2 saniyelik bloklara böleriz. Böylece aynı akıştaki paketler aynı zaman penceresinde gruplanır.
             time_window = int((t - base_time) / 2.0)
             
-            # Anahtara zaman penceresini de ekliyoruz!
+            # Anahtara zaman penceresi eklendi
             flows[(src_ip, dst_ip, protocol, time_window)].append(pkt_info)
                 
     records = []

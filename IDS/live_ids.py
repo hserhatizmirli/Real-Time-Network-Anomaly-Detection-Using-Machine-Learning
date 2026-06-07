@@ -98,11 +98,10 @@ def analyze_traffic_periodically():
             
             if pred != 'normal':
                 if pred == 'port_scan':
-                    print(f"🚨 [AI - ANOMALİ] {pred.upper()} | Güven: %{prob*100:.1f} | Kaynak: {src} -> Hedef: {dst} | Port Çeşitliliği: {feats['unique_dst_ports']}")
+                    print(f"🚨 [ANOMALİ] {pred.upper()} | Güven: %{prob*100:.1f} | Kaynak: {src} -> Hedef: {dst} | Port Çeşitliliği: {feats['unique_dst_ports']}")
                 else:
-                    print(f"🚨 [AI - ANOMALİ] {pred.upper()} | Güven: %{prob*100:.1f} | Kaynak: {src} -> Hedef: {dst}")
+                    print(f"🚨 [ANOMALİ] {pred.upper()} | Güven: %{prob*100:.1f} | Kaynak: {src} -> Hedef: {dst}")
             else:
-                # HATALI OLAN KISIM DÜZELTİLDİ: key[0] yerine src, key[1] yerine dst yazıldı
                 print(f"✅ [NORMAL] Trafik akıyor... ({src} -> {dst}) | Paket Sayısı: {len(pkts)}")
 
 print("[*] Canlı Analiz Modu Aktif...")
