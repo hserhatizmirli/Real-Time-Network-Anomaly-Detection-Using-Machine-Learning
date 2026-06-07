@@ -1,0 +1,7 @@
+11.034|51.034|normal|Sadece Normal Arka Plan Trafiği
+51.035|55.036|port_scan|Karışık Hızlarda Port Taraması
+55.041|60.042|normal|Saldırı Arası Dinlenme
+60.042|75.043|syn_flood|Rastgele Boyut/Hız Karışık SYN Flood
+75.048|80.049|normal|Saldırı Arası Dinlenme
+80.051|100.052|flood_udp_attack|Dinamik UDP Flood
+100.056|105.057|normal|Kapanış Temiz Trafik
