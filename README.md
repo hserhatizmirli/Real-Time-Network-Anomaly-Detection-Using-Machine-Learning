@@ -180,7 +180,4 @@ ISSUES AND SOLUTIONS:
 - Class imbalance → Balanced with SMOTE
 - Confidence score instability → Added packet structure features
 
-DEVELOPER:
-Hüseyin Serhat İzmirli
-
 ================================================================================
